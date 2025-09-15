@@ -1,0 +1,297 @@
+import { useState } from "react";
+import { FaFacebook, FaInstagram, FaEnvelope, FaDiscord } from "react-icons/fa";
+
+export default function BotInfoSite() {
+  const [dark, setDark] = useState(true);
+  const [copied, setCopied] = useState<string | null>(null);
+
+  // === Discord Invite Config ===
+  const DISCORD_INVITE = {
+    clientId: "1416816833985511467", // ใส่ Client ID ของบอท
+    permissions: "8", // ปรับเป็นเลข permissions ที่ต้องการ หรือปล่อยเป็น 0
+    scopes: ["bot", "applications.commands"],
+    guildId: "", // (ไม่บังคับ) กรณีอยากล็อกเชิญเข้ากิลด์เดียว
+    disableGuildSelect: false, // true = ซ่อนตัวเลือกเลือกเซิร์ฟเวอร์
+  } as const;
+  const INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1416816833985511467&permissions=8&scope=bot%20applications.commands";
+
+  const commands = [
+    { cmd: "/help", desc: "แสดงคำสั่งทั้งหมดและวิธีใช้งานคร่าว ๆ" },
+    { cmd: "/status", desc: "ดูสถานะของบอทและเวลาหน่วง (latency)" },
+    { cmd: "/start", desc: "เริ่มต้นการสนทนาหรือเปิดใช้งานในห้องแชต" },
+    { cmd: "/settings", desc: "ตั้งค่าภาษา โหมดตอบกลับ และการแจ้งเตือน" },
+    { cmd: "/report", desc: "ส่งปัญหาหรือข้อเสนอแนะถึงผู้พัฒนา" },
+  ];
+
+  const features = [
+    {
+      title: "ตอบเร็วและฉลาด",
+      body: "ใช้โมเดลภาษาขั้นสูง วิเคราะห์บริบท และสรุปผลอย่างกระชับ",
+    },
+    {
+      title: "สั่งงานได้หลายรูปแบบ",
+      body: "รองรับข้อความ รูปภาพ ลิงก์ และไฟล์แนบ (ตามแพลตฟอร์มที่เชื่อมต่อ)",
+    },
+    {
+      title: "ปรับแต่งได้",
+      body: "ตั้งค่าบุคลิกโทนเสียง คำต้องห้าม และรายการคำสั่งลัด",
+    },
+    {
+      title: "ปลอดภัยและเป็นส่วนตัว",
+      body: "บันทึกเฉพาะข้อมูลจำเป็น พร้อมตัวเลือกไม่เก็บประวัติ",
+    },
+  ];
+
+  const plans = [
+    { name: "Free", price: "฿0", items: ["ขีดจำกัด 100 ข้อความ/วัน", "รองรับข้อความเท่านั้น", "อัปเดตรายสัปดาห์"] },
+    { name: "Pro", price: "฿199/เดือน", items: ["ไม่จำกัดข้อความตามนโยบายใช้งานยุติธรรม", "แนบรูป/ไฟล์", "คำสั่งกำหนดเอง", "การสนับสนุนภายใน 24 ชม."] },
+    { name: "Team", price: "ติดต่อเรา", items: ["สิทธิ์ผู้ใช้หลายบทบาท", "แดชบอร์ดเฉพาะทีม", "SLA ระดับธุรกิจ", "ปรับแต่งแบรนด์"] },
+  ];
+
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(text);
+      setTimeout(() => setCopied(null), 1500);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  return (
+    <div className={dark ? "dark" : ""}>
+      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+        {/* Nav */}
+        <header className="sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-black/40 border-b border-slate-200/60 dark:border-slate-800">
+          <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-bold">B</span>
+              <span className="font-semibold">BotInfo</span>
+            </div>
+            <nav className="hidden md:flex items-center gap-6 text-sm opacity-90">
+              <a href="#about" className="hover:opacity-100">เกี่ยวกับ</a>
+              <a href="#features" className="hover:opacity-100">ฟีเจอร์</a>
+              <a href="#commands" className="hover:opacity-100">คำสั่ง</a>
+              <a href="#pricing" className="hover:opacity-100">ราคา</a>
+              <a href="#faq" className="hover:opacity-100">FAQ</a>
+              <a href="#contact" className="hover:opacity-100">ติดต่อ</a>
+              <a href={INVITE_URL} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs shadow-sm">เชิญบอทเข้าดิส</a>
+            </nav>
+            <div className="flex items-center gap-2">
+              <button onClick={() => setDark(!dark)} className="px-3 py-1.5 rounded-xl border border-slate-300/60 dark:border-slate-700 text-xs">
+                {dark ? "โหมดสว่าง" : "โหมดมืด"}
+              </button>
+              <a href="#start" className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs shadow-sm">เริ่มใช้งาน</a>
+            </div>
+          </div>
+        </header>
+
+        {/* Hero */}
+        <section className="relative">
+          <div className="mx-auto max-w-6xl px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">บอทผู้ช่วยอัจฉริยะสำหรับชุมชนของคุณ</h1>
+              <p className="mt-4 text-base md:text-lg opacity-80">อธิบายข้อมูลบอท ฟีเจอร์ วิธีใช้งาน และคำสั่ง—all‑in‑one หน้าเดียว พร้อมปุ่มคัดลอกคำสั่งและตัวอย่างการตั้งค่า</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a href={INVITE_URL} target="_blank" rel="noreferrer" className="px-5 py-3 rounded-2xl bg-emerald-600 text-white shadow">เชิญบอทเข้าดิส</a>
+                <a href="#demo" className="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">ดูเดโมสด</a>
+              </div>
+              <div className="mt-6 text-xs opacity-70">รองรับ Discord / LINE / Telegram (เลือกเชื่อมต่อในขั้นตั้งค่า)</div>
+            </div>
+            <div className="relative">
+              <div className="aspect-[4/3] rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 p-4">
+                <div className="h-full w-full rounded-xl bg-white/70 dark:bg-black/30 p-4 grid gap-2 text-sm">
+                  <div className="font-mono">$ /help</div>
+                  <div className="rounded-xl p-3 bg-slate-100 dark:bg-slate-900/60">บอท: สวัสดี! ต้องการให้ช่วยอะไรดี 😊</div>
+                  <div className="font-mono">$ /status</div>
+                  <div className="rounded-xl p-3 bg-slate-100 dark:bg-slate-900/60">บอท: online · latency 42ms</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">บอทนี้คืออะไร?</h2>
+          <p className="mt-3 opacity-80">บอทผู้ช่วยสำหรับชุมชนและห้องเรียน ออกแบบมาเพื่อช่วยตอบคำถาม ทำสรุป จัดตาราง แจ้งเตือน และอัตโนมัติงานซ้ำ ๆ สามารถปรับบทบาทและบุคลิกให้เหมาะกับการใช้งานของคุณ เช่น ผู้ช่วยการบ้าน ผู้ช่วยร้านค้า หรือผู้ช่วยฝ่ายบริการลูกค้า</p>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mx-auto max-w-6xl px-4 py-8">
+          <h2 className="text-2xl md:text-3xl font-bold">ฟีเจอร์เด่น</h2>
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {features.map((f, i) => (
+              <div key={i} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900 shadow-sm">
+                <div className="text-lg font-semibold">{f.title}</div>
+                <p className="mt-2 text-sm opacity-80">{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting Started */}
+        <section id="start" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">เริ่มต้นใช้งาน</h2>
+          <ol className="mt-4 list-decimal pl-6 space-y-2 opacity-90">
+            <li>เพิ่มบอทเข้าช่องหรือกลุ่มของคุณ (กดปุ่ม “เชิญบอท” ตามแพลตฟอร์ม)</li>
+            <li>พิมพ์ <code className="px-1 rounded bg-slate-200 dark:bg-slate-800">/help</code> เพื่อดูคำสั่งทั้งหมด</li>
+            <li>เปิด <code className="px-1 rounded bg-slate-200 dark:bg-slate-800">/settings</code> เพื่อเลือกภาษา โหมด และการแจ้งเตือน</li>
+            <li>ทดลองใช้งานด้วยคำสั่งตัวอย่างด้านล่าง และปรับแต่งตามต้องการ</li>
+          </ol>
+        </section>
+
+        {/* Commands */}
+        <section id="commands" className="mx-auto max-w-6xl px-4 py-8">
+          <div className="flex items-end justify-between gap-3">
+            <h2 className="text-2xl md:text-3xl font-bold">คำสั่งหลัก</h2>
+            <div className="text-xs opacity-70">คลิกเพื่อคัดลอก</div>
+          </div>
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-100/60 dark:bg-slate-900/60">
+                <tr>
+                  <th className="text-left p-3">คำสั่ง</th>
+                  <th className="text-left p-3">คำอธิบาย</th>
+                  <th className="text-left p-3">คัดลอก</th>
+                </tr>
+              </thead>
+              <tbody>
+                {commands.map((c) => (
+                  <tr key={c.cmd} className="border-t border-slate-200 dark:border-slate-800">
+                    <td className="p-3 font-mono">{c.cmd}</td>
+                    <td className="p-3 opacity-90">{c.desc}</td>
+                    <td className="p-3">
+                      <button onClick={() => copy(c.cmd)} className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs">
+                        {copied === c.cmd ? "คัดลอกแล้ว" : "คัดลอก"}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Demo script */}
+        <section id="demo" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">สคริปต์เดโม (ลองพิมพ์ตามนี้)</h2>
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+              <div className="text-sm font-semibold">เดโม #1: Q&A เร็ว ๆ</div>
+              <pre className="mt-2 text-xs bg-slate-100 dark:bg-slate-900/60 p-3 rounded-xl overflow-x-auto">/help
+สรุปข่าวเทคโนโลยีวันนี้ 3 ประเด็น
+แปลงตารางนี้เป็น CSV</pre>
+            </div>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+              <div className="text-sm font-semibold">เดโม #2: ผู้ช่วยงานกลุ่ม</div>
+              <pre className="mt-2 text-xs bg-slate-100 dark:bg-slate-900/60 p-3 rounded-xl overflow-x-auto">/settings language=th tone=เป็นกันเอง
+สร้างเช็กลิสต์งานก่อนพรีเซนต์
+ตั้งเตือนพรุ่งนี้ 9:00</pre>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">แพ็กเกจราคา</h2>
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
+            {plans.map((p) => (
+              <div key={p.name} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 shadow-sm">
+                <div className="text-sm opacity-70">{p.name}</div>
+                <div className="text-3xl font-extrabold mt-1">{p.price}</div>
+                <ul className="mt-4 space-y-2 text-sm opacity-90">
+                  {p.items.map((it, i) => (
+                    <li key={i} className="flex items-start gap-2"><span className="mt-1 inline-block size-1.5 rounded-full bg-emerald-500"></span>{it}</li>
+                  ))}
+                </ul>
+                <button className="mt-6 w-full px-4 py-2 rounded-xl bg-indigo-600 text-white">เลือกแพ็กเกจ</button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">คำถามที่พบบ่อย</h2>
+          <div className="mt-4 divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <details className="p-4 group open:bg-slate-50/60 dark:open:bg-slate-900/40">
+              <summary className="cursor-pointer font-medium">บอทรองรับภาษาอะไรบ้าง?</summary>
+              <p className="mt-2 opacity-80">ไทย อังกฤษ และภาษาอื่น ๆ โดยสามารถเลือกภาษาเริ่มต้นใน /settings</p>
+            </details>
+            <details className="p-4 group open:bg-slate-50/60 dark:open:bg-slate-900/40">
+              <summary className="cursor-pointer font-medium">เก็บข้อมูลผู้ใช้หรือไม่?</summary>
+              <p className="mt-2 opacity-80">ค่าเริ่มต้นจะเก็บเฉพาะเมตาดาต้าที่จำเป็นต่อการทำงาน คุณสามารถปิดการเก็บประวัติได้ใน /settings</p>
+            </details>
+            <details className="p-4 group open:bg-slate-50/60 dark:open:bg-slate-900/40">
+              <summary className="cursor-pointer font-medium">เชื่อมต่อแพลตฟอร์มไหนได้บ้าง?</summary>
+              <p className="mt-2 opacity-80">Discord / LINE / Telegram และ Webhook สำหรับระบบภายในองค์กร</p>
+            </details>
+          </div>
+        </section>
+
+        {/* CTA: Discord */}
+        <section id="cta-discord" className="mx-auto max-w-6xl px-4 py-10">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold">เชิญบอทและเข้าดิสคอร์ดของเรา</h3>
+              <p className="text-sm opacity-80 mt-1">คลิกปุ่มด้านขวาเพื่อเชิญบอท (มีสิทธิ์ Administrator) หรือเข้าร่วมเซิร์ฟเวอร์เพื่อรับข่าวอัปเดต</p>
+              <p className="text-xs opacity-60 mt-1">* ถ้าไม่ต้องการให้บอทเป็นแอดมิน ให้เปลี่ยนตัวเลข permissions ในลิงก์เชิญ</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={INVITE_URL} target="_blank" rel="noreferrer" className="px-5 py-3 rounded-2xl bg-emerald-600 text-white shadow">เชิญบอทเข้าดิส</a>
+              <a href="https://discord.gg/bg6vctDrEC" target="_blank" rel="noreferrer" className="px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-800">เข้าร่วม Discord Server</a>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl md:text-3xl font-bold">ติดต่อผู้พัฒนา</h2>
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <form className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 space-y-3">
+              <div>
+                <label className="text-sm opacity-80">อีเมล</label>
+                <input placeholder="you@example.com" className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent p-2" />
+              </div>
+              <div>
+                <label className="text-sm opacity-80">ข้อความ</label>
+                <textarea placeholder="เล่าโจทย์/สิ่งที่ต้องการให้บอทช่วย" rows={4} className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent p-2"></textarea>
+              </div>
+              <button type="button" className="w-full rounded-xl bg-indigo-600 text-white py-2">ส่งข้อความ</button>
+            </form>
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+              <div className="flex items-center gap-3">
+                <img src="/dev-avatar.jpg" alt="dev avatar" className="size-14 rounded-full border border-slate-300 dark:border-slate-700 object-cover" />
+                <div>
+                  <div className="font-semibold">Phumiphat Kumpond</div>
+                  <div className="text-xs opacity-70">Bot Developer</div>
+                </div>
+              </div>
+              <ul className="mt-4 space-y-2 text-sm opacity-90">
+                <li className="flex items-center gap-2"><FaEnvelope className="text-indigo-500" /> khnmhwannaykhm65@gmail.com</li>
+                <li className="flex items-center gap-2"><FaDiscord className="text-indigo-500" /> <a href="https://discord.gg/bg6vctDrEC" target="_blank" rel="noreferrer">Discord Server</a></li>
+                <li className="flex items-center gap-2"><FaFacebook className="text-indigo-500" /> <a href="https://facebook.com/phumiphat.kumpond" target="_blank" rel="noreferrer">phumiphat kumpond</a></li>
+                <li className="flex items-center gap-2"><FaInstagram className="text-indigo-500" /> <a href="https://instagram.com/friend_xoo" target="_blank" rel="noreferrer">friend_xoo</a></li>
+              </ul>
+              <div className="mt-4 text-xs opacity-70">
+                * ข้อมูลผู้พัฒนาและลิงก์โซเชียลจริง สามารถแก้ไขเพิ่มเติมได้
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="border-t border-slate-200 dark:border-slate-800">
+          <div className="mx-auto max-w-6xl px-4 py-8 text-sm opacity-70 flex flex-wrap items-center justify-between gap-3">
+            <div>© {new Date().getFullYear()} BotInfo · สงวนลิขสิทธิ์</div>
+            <div className="flex items-center gap-4">
+              <a href="#" className="hover:opacity-100">นโยบายความเป็นส่วนตัว</a>
+              <a href="#" className="hover:opacity-100">ข้อกำหนดการใช้งาน</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
